@@ -1,40 +1,165 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
+import { cabinets, mame, presets, reviewed, controlNames } from './config.mjs';
+import { choices, find, pick, relax, decode, encode, keys, screenNames } from './model.mjs';
+
+const el = id => document.getElementById(id);
+const node = (tag,text,cls) => {
+  const n = document.createElement(tag);
+  if (text) n.textContent = text;
+  if (cls) n.className = cls;
+  return n;
+};
+const btn = (text,action) => {
+  const button = node('button',text);
+  button.type = 'button';
+  button.onclick = action;
+  return button;
+};
+const options = choices();
+const terms = {control:'Controls',screen:'Screen',era:'Year',players:'Players',query:'Search'};
+const years = cabinets.map(c => c.year);
+el('range').textContent = Math.min(...years)+'–'+Math.max(...years);
+el('scope').textContent = cabinets.length+' selected machine profiles · MAME '+mame+' · Reviewed '+reviewed;
+let example = true;
+let previousPair = [];
+let currentResults = [];
+const filters = () => Object.fromEntries(keys.map(k => [k,el(k).value]));
+
+function showMachine(container,m,other) {
+  const tag = node('p',m.year+'  /  '+m.maker,'edition');
+  const heading = node('h3',m.name);
+  const props = node('dl');
+  const facts = [
+    ['Screen',screenNames[m.screen],m.screen !== other?.screen],
+    ['At once',m.players+' '+(m.players === 1 ? 'person' : 'people'),m.players !== other?.players],
+    ['Controls',m.panel,m.panel !== other?.panel]
+  ];
+  for (const [name,value,different] of facts) {
+    const group = node('div',null,different && other ? 'different' : '');
+    group.append(node('dt',name),node('dd',value));
+    props.append(group);
+  }
+  const sources = node('div',null,'refs');
+  for (const [label,url] of [['Original PDF',m.manual],['MAME · '+m.id,m.record]]) {
+    const link = node('a',label);
+    link.href = url;
+    link.rel = 'noreferrer';
+    link.target = '_blank';
+    link.setAttribute('aria-label',m.name+' · '+label+' (opens a new tab)');
+    sources.append(link);
+  }
+  container.replaceChildren(tag,heading,props,node('h4','Look for'),node('p',m.clue,'memory'),sources);
 }
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
-    }
+
+function choose(index,id,fromList=false) {
+  const ids = previousPair.map(c => c.id);
+  if (id === ids[1-index]) ids.reverse();
+  else ids[index] = id;
+  render(ids);
+  if (fromList) el('matches').focus();
+}
+
+function render(ids=previousPair.map(c => c.id)) {
+  const f = filters(), text = el('query').value.trim();
+  const results = find(f,text);
+  const pair = pick(results,...ids);
+  const n = results.length;
+  const pairChanged = results.length !== currentResults.length || results.some((r,i) => r !== currentResults[i]);
+  currentResults = results;
+  previousPair = pair;
+  el('feedback').textContent = '';
+  el('hint').textContent = example ? 'Typing starts a new search across all machines.' : 'Search narrows the selected clues. Players count only those playing together.';
+  [...el('examples').querySelectorAll('button')].forEach((button,i) => {
+    button.setAttribute('aria-pressed',!text && keys.every(k => (presets[i][1][k] || '') === f[k]));
   });
+  el('count').textContent = n+' match'+(n===1?'':'es')+' of '+cabinets.length;
+  el('jump').textContent = n ? 'See '+n+' ↓' : 'Try alternatives ↓';
+  const why = keys.filter(k => f[k]).map(k => options[k][f[k]]);
+  if (text) why.push('text search');
+  let note = why.length ? why.join(' · ')+'. ' : '';
+  if (n>2) note += 'Choose any two below or browse all matches.';
+  if (n===2) note += 'Compare the controls and what happened on screen.';
+  if (n===1) note += 'One candidate in this selection. Check the original panel.';
+  if (n===0) note += 'No machine here fits all the clues.';
+  el('why').textContent = note;
+  el('empty').hidden = !!n;
+  el('pair').hidden = el('tools').hidden = !n;
+  el('roster').hidden = n<=2;
+  if (!n) {
+    const actions = relax(f,text).map(r => btn('Clear '+terms[r.key].toLowerCase()+' · '+r.count,() => {
+      el(r.key).value = '';
+      render();
+      el('matches').focus();
+    }));
+    el('recovery').replaceChildren(...actions,btn('Show all',() => start({})));
+    return;
+  }
+  const panels = [...el('pair').children];
+  panels[1].hidden = n<2;
+  el('pair').classList.toggle('single',n===1);
+  pair.forEach((c,i) => {
+    const sel = el(i ? 'b':'a');
+    if (pairChanged || !sel.length) sel.replaceChildren(...results.map(m => new Option(m.name,m.id)));
+    sel.value = c.id;
+    sel.hidden = sel.labels[0].hidden = n<=2;
+    showMachine(el(i ? 'right' : 'left'),c,pair[1-i]);
+  });
+  el('copy').textContent = n === 1 ? 'Copy machine link' : 'Copy comparison link';
+  el('bookmark').href = encode(f,pair);
+  if (n>2) {
+    el('list').replaceChildren(...results.map(c => {
+      const row = node('div',null,'row');
+      const title = node('div');
+      title.append(node('strong',c.name),node('small',c.year+' · '+c.controls.map(k => controlNames[k]).join(' + ')));
+      row.append(title);
+      for (const [i,key] of ['A','B'].entries()) {
+        const button = btn(key,() => choose(i,c.id,true));
+        button.setAttribute('aria-label','Show '+c.name+' in slot '+key);
+        button.setAttribute('aria-pressed',pair[i]===c);
+        row.append(button);
+      }
+      return row;
+    }));
+  }
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+
+function start(f,isExample=false,ids=[],invalid=false) {
+  el('warning').hidden = !invalid;
+  example = isExample;
+  for (const k of keys) el(k).value = f[k] || '';
+  el('query').value = '';
+  render(ids);
+}
+for (const k of keys) {
+  el(k).append(new Option('Any',''),...Object.entries(options[k]).map(([val,label]) => new Option(label,val)));
+  el(k).onchange = () => { example = false; el('warning').hidden = true; render(); };
+}
+for (const [name,exampleFilters] of presets) el('examples').append(btn(name,() => start(exampleFilters,true)));
+el('a').onchange = () => choose(0,el('a').value);
+el('b').onchange = () => choose(1,el('b').value);
+el('query').oninput = () => {
+  if (example) for (const k of keys) el(k).value = '';
+  example = false;
+  el('warning').hidden = true;
+  render();
+};
+el('reset').onclick = () => start({});
+el('print').onclick = () => window.print();
+el('copy').onclick = async () => {
+  try {
+    await navigator.clipboard.writeText(el('bookmark').href);
+    el('feedback').textContent = 'Copied. Search words excluded.';
+  } catch {
+    el('feedback').textContent = 'Copy the address of “Open link” instead.';
+  }
+};
+function openLink() {
+  const state = decode(location.hash);
+  start(state.filters,!location.hash.includes('='),[state.a,state.b],state.invalid);
+}
+el('bookmark').onclick = () => {
+  if (location.hash === el('bookmark').hash) openLink();
+};
+window.addEventListener('hashchange',() => {
+  if (!location.hash || location.hash.includes('=')) openLink();
+});
+openLink();
