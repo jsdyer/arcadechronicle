@@ -6,7 +6,7 @@ import threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.sync_api import Error, sync_playwright
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -14,6 +14,18 @@ ROOT = Path(__file__).resolve().parents[1]
 class Quiet(SimpleHTTPRequestHandler):
     def log_message(self, *args):
         pass
+
+
+def capture(page, path):
+    """Retry only the transient compositor failure seen on headless Chromium."""
+    for attempt in range(3):
+        try:
+            page.screenshot(path=str(path), full_page=attempt < 2, animations="disabled")
+            return
+        except Error as error:
+            if "Page.captureScreenshot" not in str(error) or "Unable to capture screenshot" not in str(error) or attempt == 2:
+                raise
+            page.wait_for_timeout(250 * (attempt + 1))
 
 
 def main():
@@ -40,7 +52,7 @@ def main():
                     assert 'DDT' in p.inner_text('#right')
                     assert p.locator('#control').bounding_box()['y'] < 740
                     assert p.evaluate('document.documentElement.scrollWidth <= innerWidth')
-                    p.screenshot(path=str(checks/f'comparison-{w}.png'),full_page=True)
+                    capture(p, checks/f'comparison-{w}.png')
                     p.select_option('#players','4')
                     assert p.locator('#empty').is_visible()
                     p.locator('#recovery button').first.click()
