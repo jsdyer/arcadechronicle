@@ -1,6 +1,9 @@
 import { cabinets, mame, presets, reviewed, controlNames } from './config.mjs';
 import { choices, find, pick, relax, decode, encode, keys, screenNames } from './model.mjs';
 
+import {example as listings} from './pinballyears/collection.mjs';
+import {uniqueModels} from './pinballyears/model.mjs';
+const designs = uniqueModels(listings);
 const el = id => document.getElementById(id);
 const node = (tag,text,cls) => {
   const n = document.createElement(tag);
@@ -48,6 +51,15 @@ function showMachine(container,m,other) {
     sources.append(link);
   }
   container.replaceChildren(tag,heading,props,node('h4','Look for'),node('p',m.clue,'memory'),sources);
+  const same = designs.filter(model => model.year === m.year);
+  const era = Math.floor(m.year / 10) * 10;
+  const nearby = node('div',null,'nearby');
+  nearby.append(node('strong',same.length ? 'Pinball in '+m.year : 'No pinball listings for '+m.year));
+  if (same.length) nearby.append(node('span',same.map(model => model.title+' ('+model.maker+')').join(' · ')));
+  const more = node('a',same.length ? 'Explore '+m.year+' pinball →' : 'Try the '+era+'s instead →');
+  more.href = './pinballyears/#'+(same.length ? 'q='+m.year : 'era='+era);
+  nearby.append(more);
+  container.append(nearby);
 }
 
 function choose(index,id,fromList=false) {

@@ -117,3 +117,7 @@ body>footer{padding-bottom:40px;font-size:.94rem}
   .intro{font-size:11pt}
   #sources{margin-top:12px}
 }
+
+.ball-link{display:inline-block;font-weight:700;color:var(--mint);font-size:.95rem}
+.nearby{margin-top:1rem;padding-top:.7rem;border-top:1px dashed var(--edge);display:grid;gap:.3rem;font-size:.93rem;overflow-wrap:anywhere}
+.nearby strong{color:var(--accent)}

@@ -3,7 +3,7 @@
 By Jeffrey Dyer · [Identify an arcade machine](https://coolcode.ca/arcadechronicle/)
 
 <!-- coolcode:guide -->
-A vertical screen and a trackball fit both Centipede and Millipede. Look for exploding DDT targets to narrow it to Millipede. Change the screen to horizontal and select two playing together to compare the opposite ends of an Atari Football table with the side-by-side trackballs of Marble Madness.
+A vertical screen and a trackball fit both Centipede and Millipede. Look for exploding DDT targets to narrow it to Millipede. Change the screen to horizontal and select two playing together to compare the opposite ends of an Atari Football table with the side-by-side trackballs of Marble Madness. Choose a cabinet and open its pinball link to see designs from the same year.
 <!-- /coolcode:guide -->
 
 ## Follow a clue
@@ -51,3 +51,10 @@ python3 -m http.server 8000 --directory dist
 ```
 
 Set CHROMIUM_PATH to an existing browser if needed. Check the example, blank results, shared URL, original source links and print view. Commit source and tests with the GitHub noreply identity, excluding dist and browser-checks. Push to main for the Pages checks and deployment. Verify the public examples, then follow the [CoolCode lifecycle](https://github.com/jsdyer/jsdyer.github.io/blob/main/docs/tool-lifecycle.md) for the catalogue record, guide excerpt, repository inventory, static source review, visitor registration and sitemap.
+
+
+## Pinball Years
+
+[Pinball Years](https://coolcode.ca/arcadechronicle/pinballyears/) now builds from `merged/pinballyears/`. A cabinet shows pinball designs for its catalogue year, grouped by manufacturer, model and year. If the sample has no match, a labelled link offers the decade. Public pinball cards link back to co-dated cabinet profiles. Local CSV entries are never used for navigation.
+
+Run the Python and Node suites at both roots, then `python3 scripts/build.py` and `python3 tests/combined.py` here. The parent Pages workflow runs both browser suites and publishes the combined site. Keep the original ID for saved links and visit counts. The [original history](https://github.com/jsdyer/pinballyears/tree/cdb6b8eda17ae633cc684ff40c69fdccd7be9522) remains available.

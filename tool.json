@@ -1,7 +1,7 @@
 {
   "id": "arcadechronicle",
   "title": "Arcade Chronicle",
-  "description": "Identify an arcade machine by its controls, screen and player count. Compare possible matches with original operator manuals.",
+  "description": "Identify arcade games by controls and screen, then find pinball machines from the same year. Compare designs or try a release-year quiz.",
   "category": "media",
   "tags": [
     "arcade machines",
@@ -19,7 +19,10 @@
     "operators manuals",
     "Centipede",
     "Millipede",
-    "Gauntlet"
+    "Gauntlet",
+    "pinball machines",
+    "model years",
+    "flippers"
   ],
   "icon": "gamepad-2",
   "url": "/arcadechronicle/",
@@ -28,6 +31,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Original arcade manuals and MAME machine records document selected controls, display orientations and years."
+    "detail": "Original arcade manuals and MAME machine records document selected controls, display orientations and years. Pinball model years come from selected public collections or your own local CSV."
   }
 }

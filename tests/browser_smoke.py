@@ -20,7 +20,7 @@ def capture(page, path):
     """Retry only the transient compositor failure seen on headless Chromium."""
     for attempt in range(3):
         try:
-            page.screenshot(path=str(path), full_page=attempt < 2, animations="disabled")
+            page.screenshot(path=str(path), full_page=attempt < 2, animations="disabled", timeout=25000)
             return
         except Error as error:
             if "Page.captureScreenshot" not in str(error) or "Unable to capture screenshot" not in str(error) or attempt == 2:

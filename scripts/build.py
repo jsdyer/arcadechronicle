@@ -5,6 +5,8 @@ import json
 from pathlib import Path
 import re
 import shutil
+import subprocess
+import sys
 import tempfile
 from urllib.parse import urlsplit
 
@@ -131,6 +133,13 @@ def build(root=ROOT):
         if is_coolcode(tool):
             finish_navigation(stage)
         (stage / ".nojekyll").touch()
+        companion = root / "merged/pinballyears"
+        if tool["id"] == "arcadechronicle" and companion.is_dir():
+            subprocess.run([sys.executable, str(companion / "scripts/build.py")], check=True)
+            shutil.copytree(companion / "dist", stage / "pinballyears")
+            page = stage / "pinballyears/index.html"
+            page.write_text(page.read_text(encoding="utf-8").replace(
+                '<body data-tool-id=', '<body data-arcade="true" data-tool-id='), encoding="utf-8")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)
