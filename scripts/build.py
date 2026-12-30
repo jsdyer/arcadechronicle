@@ -140,6 +140,10 @@ def build(root=ROOT):
             page = stage / "pinballyears/index.html"
             page.write_text(page.read_text(encoding="utf-8").replace(
                 '<body data-tool-id=', '<body data-arcade="true" data-tool-id='), encoding="utf-8")
+        if root == ROOT and tool["id"] == "arcadechronicle":
+            companion = root / "merged/achievementatlas"
+            subprocess.run([sys.executable, str(companion / "scripts/build.py")], check=True)
+            shutil.copytree(companion / "dist", stage / "achievementatlas")
         if output.exists():
             shutil.rmtree(output)
         shutil.copytree(stage, output)

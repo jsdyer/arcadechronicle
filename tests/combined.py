@@ -1,6 +1,7 @@
-"""Open the two modes at their production path with no off-site traffic."""
+"""Open the three modes at their production path with no off-site traffic."""
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
+import os
 from pathlib import Path
 from threading import Thread
 from playwright.sync_api import sync_playwright, expect
@@ -15,7 +16,7 @@ class Handler(SimpleHTTPRequestHandler):
 with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root / "dist"))) as server:
     Thread(target=server.serve_forever, daemon=True).start()
     with sync_playwright() as pw:
-        b = pw.chromium.launch()
+        b = pw.chromium.launch(executable_path=os.getenv("CHROMIUM_PATH"))
         for width in (360, 1180):
             errors = []
             p = b.new_page(viewport={"width":width, "height":920})
@@ -35,6 +36,13 @@ with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root /
             expect(p.locator("#left .nearby a")).to_contain_text("1980s")
             p.click("#left .nearby a")
             expect(p.locator("#era")).to_have_value("1980")
+            p.goto(base+"#a=dkong")
+            p.locator('#left a[href*="achievementatlas"]').click()
+            expect(p.locator("#a")).to_have_value("11943")
+            expect(p.locator("#b")).to_have_value("1466")
+            expect(p.locator("#delta")).to_have_text("B has 7 more")
+            p.locator("#parent-tool").click()
+            expect(p.locator("#clues")).to_be_visible()
             assert not errors, errors
             assert p.evaluate("document.documentElement.scrollWidth<=innerWidth+1")
             p.close()

@@ -1,7 +1,7 @@
 {
   "id": "arcadechronicle",
   "title": "Arcade Chronicle",
-  "description": "Identify arcade games by controls and screen, then find pinball machines from the same year. Compare designs or try a release-year quiz.",
+  "description": "Identify arcade games by their controls, browse pinball by year or compare RetroAchievements sets across consoles.",
   "category": "media",
   "tags": [
     "arcade machines",
@@ -22,7 +22,15 @@
     "Gauntlet",
     "pinball machines",
     "model years",
-    "flippers"
+    "flippers",
+    "Achievement Atlas",
+    "RetroAchievements",
+    "games",
+    "achievements",
+    "consoles",
+    "Game Boy",
+    "Sega",
+    "sets"
   ],
   "icon": "gamepad-2",
   "url": "/arcadechronicle/",
@@ -31,6 +39,6 @@
   "access": "browser",
   "data_info": {
     "mode": "reference",
-    "detail": "Original arcade manuals and MAME machine records document selected controls, display orientations and years. Pinball model years come from selected public collections or your own local CSV."
+    "detail": "Arcade manuals and MAME document cabinet details. Pinball Years uses public lists or a local CSV. Achievement Atlas compares selected RetroAchievements sets with optional console lookups."
   }
 }

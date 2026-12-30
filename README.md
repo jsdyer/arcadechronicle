@@ -3,7 +3,7 @@
 By Jeffrey Dyer · [Identify an arcade machine](https://coolcode.ca/arcadechronicle/)
 
 <!-- coolcode:guide -->
-A vertical screen and a trackball fit both Centipede and Millipede. Look for exploding DDT targets to narrow it to Millipede. Change the screen to horizontal and select two playing together to compare the opposite ends of an Atari Football table with the side-by-side trackballs of Marble Madness. Choose a cabinet and open its pinball link to see designs from the same year.
+A vertical screen and a trackball fit Centipede and Millipede. Look for exploding DDT targets to identify Millipede. Pick a cabinet to see pinball from its year, or open Achievement Atlas to compare the arcade and NES releases of Donkey Kong.
 <!-- /coolcode:guide -->
 
 ## Follow a clue
@@ -58,3 +58,11 @@ Set CHROMIUM_PATH to an existing browser if needed. Check the example, blank res
 [Pinball Years](https://coolcode.ca/arcadechronicle/pinballyears/) now builds from `merged/pinballyears/`. A cabinet shows pinball designs for its catalogue year, grouped by manufacturer, model and year. If the sample has no match, a labelled link offers the decade. Public pinball cards link back to co-dated cabinet profiles. Local CSV entries are never used for navigation.
 
 Run the Python and Node suites at both roots, then `python3 scripts/build.py` and `python3 tests/combined.py` here. The parent Pages workflow runs both browser suites and publishes the combined site. Keep the original ID for saved links and visit counts. The [original history](https://github.com/jsdyer/pinballyears/tree/cdb6b8eda17ae633cc684ff40c69fdccd7be9522) remains available.
+
+## Achievement Atlas
+
+[Achievement Atlas](https://coolcode.ca/arcadechronicle/achievementatlas/) is built from [its section source](merged/achievementatlas/). Choose Donkey Kong or Pac-Man and follow the link to compare two saved achievement sets for that title. You can change the pair and enter your own counts. Shared links include only the game IDs. Progress stays in memory until you reload.
+
+Review saved base sets in `merged/achievementatlas/web/library.json` alongside the original listings. The optional console lookup uses the existing reference Worker. Keep both IDs in each featured comparison when changing the selection.
+
+Run `python3 scripts/build.py` in this repository to build both the main site and `dist/achievementatlas/`. Run the section tests from `merged/achievementatlas/` with `node --test tests/*.test.mjs`, `python3 -m unittest discover -s tests -v`, `python3 scripts/build.py` and `python3 tests/browser_smoke.py` with Playwright and Chromium installed. Commit in this repository and push to main for Pages. Check the main page and the section after publication. CoolCode redirects the original `/achievementatlas/` paths with their query strings and fragments. Keep the `achievementatlas` measurement ID so section visits roll into Arcade Chronicle once.

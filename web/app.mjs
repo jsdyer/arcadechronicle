@@ -60,6 +60,17 @@ function showMachine(container,m,other) {
   more.href = './pinballyears/#'+(same.length ? 'q='+m.year : 'era='+era);
   nearby.append(more);
   container.append(nearby);
+  // Only selected, matching titles have reviewed comparisons across platforms.
+  const pair = {
+    dkong: ['Arcade vs NES',11943,1466],
+    pacman: ['NES vs Game Boy',1491,719]
+  }[m.id];
+  if (pair) {
+    const [systems,a,b] = pair;
+    const link = node('a',m.name+' achievements · '+systems+' →');
+    link.href = './achievementatlas/#'+new URLSearchParams({a,b});
+    nearby.append(link);
+  }
 }
 
 function choose(index,id,fromList=false) {
