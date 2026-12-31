@@ -31,6 +31,11 @@ def check(browser, base, out, live=False):
     page.select_option('#maker','Bally')
     page.fill('#search','eight ball')
     assert '2 listings · 1 model' in page.inner_text('#total')
+    filtered_url = page.url
+    page.click('#credits a[href="#ipsnd"]')
+    assert page.locator('#ipsnd:focus').count() == 1
+    assert page.url == filtered_url
+    assert '2 listings · 1 model' in page.inner_text('#total')
     page.locator('#chart button').first.focus()
     page.keyboard.press('Enter')
     assert 'era=1980' in page.url
@@ -58,6 +63,7 @@ def check(browser, base, out, live=False):
         page.set_input_files('#file',{'name':'machines.csv','mimeType':'text/csv','buffer':content.encode()})
     upload('title,manufacturer,year,location\nFirst <img src=x>,My maker,1997,Langley\nSecond,Your maker,2026,Oakville')
     page.wait_for_selector('#restore')
+    assert page.locator('#ipsnd').is_hidden() and page.locator('#credits').is_hidden()
     assert 'First <img' in page.inner_text('#cards')
     assert page.locator('#cards img').count() == 0
     page.fill('#search','Langley')
@@ -70,7 +76,16 @@ def check(browser, base, out, live=False):
     assert 'First <img' in page.inner_text('#cards')
     page.click('#restore')
     assert 'First <img' not in page.inner_text('#cards')
-    assert not any('pinballmap.com' in url or 'Langley' in url for url in requests)
+    page.goto(base+'#ipsnd')
+    page.reload(wait_until='domcontentloaded')
+    page.wait_for_selector('#cards article')
+    assert page.url.endswith('#ipsnd')
+    assert page.locator('#ipsnd-title').evaluate('el => el.getBoundingClientRect().top < innerHeight && el.getBoundingClientRect().top >= 0')
+    assert page.locator('#ipsnd dt').all_inner_texts() == ['Country reports', 'Serial number listing', 'Map']
+    assert page.locator('#ipsnd time').get_attribute('datetime') == '2026-12-31'
+    page.select_option('#location','ca')
+    assert 'location=ca' in page.url
+    assert not any('pinballmap.com' in url or 'ipsnd.net' in url or 'Langley' in url for url in requests)
     assert not errors, errors
     page.close()
 

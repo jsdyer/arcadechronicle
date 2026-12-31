@@ -81,6 +81,8 @@ function updateHash() {
     if (playing) params.set('quiz','1');
   }
   const url=new URL(location.href);
+  // Keep a direct link to the explanation until the visitor changes the view.
+  if (!local && !params.size && url.hash==='#ipsnd') return;
   url.hash=params.toString();
   if (url.href!==location.href) history.replaceState(null,'',url);
 }
@@ -265,3 +267,5 @@ for (const anchor of document.querySelectorAll('a[href^="#"]')) {
   };
 }
 loadCollection(example,false);
+// The combined site loads its catalogue asynchronously, shifting the section down.
+if (location.hash==='#ipsnd') $('ipsnd').scrollIntoView();

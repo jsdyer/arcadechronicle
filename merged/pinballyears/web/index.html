@@ -49,7 +49,11 @@
       <input id="file" type="file" accept=".csv,text/csv">
       <p id="problem" role="alert"></p>
     </section>
-    <div id="scope"><span id="description"></span> <a href="#sources" id="credits">Sources</a><button id="restore" hidden>Use public examples</button></div>
+    <div id="scope">
+      <span id="description"></span>
+      <span id="credits"><a href="#sources">Sources</a> <a href="#ipsnd">One machine, two countries</a></span>
+      <button id="restore" hidden>Use public examples</button>
+    </div>
     <div id="filters">
       <label>Location<select id="location"></select></label>
       <label>Manufacturer<select id="maker"></select></label>
@@ -94,7 +98,28 @@
       <p id="source-note"></p>
       <p>Each row contributes one listing. The same model can appear in several collections. We group titles with the same manufacturer and year. Select a place under a machine to check the original list.</p>
       <ul id="references"></ul>
-      <p id="external">For current locations, visit <a href="https://pinballmap.com/" rel="noreferrer">Pinball Map</a>. These examples use the lists above independently.</p>
+      <div id="external">
+        <p>Pinball Years uses the collection lists above. For current places to play, visit <a href="https://pinballmap.com/" rel="noreferrer">Pinball Map</a>.</p>
+        <aside id="ipsnd" tabindex="-1" aria-labelledby="ipsnd-title">
+          <h3 id="ipsnd-title">One machine, two countries</h3>
+          <p>Imagine you register a machine in <strong>Seattle</strong> with the <a href="https://www.ipsnd.net/" rel="noreferrer">Internet Pinball Serial Number Database</a> (IPSND). Its next owner registers the same serial number in <strong>Vancouver, BC</strong>.</p>
+          <dl>
+            <div>
+              <dt>Country reports</dt>
+              <dd>The machine counts in both the United States and Canada. Adding country totals can double-count it.</dd>
+            </div>
+            <div>
+              <dt>Serial number listing</dt>
+              <dd>The Canadian flag marks the latest registration. Expand the listing to see the earlier U.S. registration.</dd>
+            </div>
+            <div>
+              <dt>Map</dt>
+              <dd>The map shows all known registrations, so both Seattle and Vancouver appear.</dd>
+            </div>
+          </dl>
+          <small>IPSND support confirmed these details by email on <time datetime="2026-12-31">December 31, 2026</time>.</small>
+        </aside>
+      </div>
     </section>
     <!-- common-use-links -->
   </main>

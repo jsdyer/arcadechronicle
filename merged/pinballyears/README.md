@@ -16,6 +16,12 @@ The height of a bar counts entries with a model year in that decade. The tallest
 
 The chart describes selected entries. It cannot measure regional popularity, copies built, survival rates, condition or the machines available to play today. A catalogue year is the year a source assigns to a design. It can differ from the date of the individual cabinet. The quiz compares different years, gives the source for each answer and keeps the score only in tab memory.
 
+### One machine, two countries
+
+The [Seattle-to-Vancouver example](https://coolcode.ca/arcadechronicle/pinballyears/#ipsnd) illustrates how the [Internet Pinball Serial Number Database](https://www.ipsnd.net/) presents registrations. IPSND support confirmed by email on December 31, 2026 that a machine registered in two countries contributes to both country reports. The serial listing flags the latest registration and expands to show the earlier country. The map shows all known registrations. Adding country totals can therefore double-count a machine.
+
+This is a hypothetical example. Pinball Years uses no IPSND records in its charts, filters or quiz.
+
 ## Reference selection
 
 The editorial selection reviewed on 2026-12-13 covers 1931–2025. It brings together early machines, later eras and recurring models across lists. It favours Canadian examples and uses two international museums for comparison. Every listing links to its publisher and can be checked by title, maker and year. Titles and punctuation have been lightly standardized. No catalogue photos, descriptions, venue addresses or live inventory are included.

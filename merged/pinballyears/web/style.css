@@ -40,8 +40,15 @@ h3{font-size:1.16rem;line-height:1.18;letter-spacing:-.025em}
 #import p,#sources p{margin:.65em 0;color:var(--dim)}
 #sources li{margin-block:.42em}
 #sources ul{padding-left:1.25rem}
+#ipsnd{background:var(--surface);border-left:.25rem solid var(--gold);border-radius:.42rem;padding:1rem 1.15rem;margin-top:1.25rem;scroll-margin-top:1rem;break-inside:avoid}
+#ipsnd h3{color:var(--gold);font-size:1.35rem}
+#ipsnd strong{color:var(--ink)}
+#ipsnd dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.4rem;margin-block:1rem;font-size:.95rem}
+#ipsnd dt{font-weight:750;color:var(--mint)}
+#ipsnd dd{margin:.16rem 0 0}
+#ipsnd small{display:block;border-top:1px solid var(--edge);padding-top:.7rem;color:var(--dim)}
 #scope{font-size:.93rem;margin:1rem 0;color:var(--dim)}
-#scope a{margin-left:.38em}
+#credits{display:inline-flex;flex-wrap:wrap;gap:.25em 1em;margin-left:.38em}
 #restore{margin-left:.6em}
 code{color:var(--gold);overflow-wrap:anywhere}
 #problem{color:#ffbbbf!important;font-weight:650}
@@ -89,6 +96,8 @@ code{color:var(--gold);overflow-wrap:anywhere}
 #proof .entries{align-content:start;justify-content:center;margin-top:0}
 #more,.top{display:inline-block;margin:1.17rem 1.25rem 0 0}
 @media (max-width:50rem){
+  #ipsnd{padding:.85rem}
+  #ipsnd dl{grid-template-columns:1fr;gap:.8rem}
   #filters{grid-template-columns:repeat(2,minmax(0,1fr));gap:.55rem}
   #clear{grid-column:1/-1}
   #chart{grid-template-columns:repeat(auto-fit,minmax(3.6rem,1fr))}
